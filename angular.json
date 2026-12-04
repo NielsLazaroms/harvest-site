@@ -51,7 +51,8 @@
             ],
             "styles": [
               "src/styles.css"
-            ]
+            ],
+            "preserveSymlinks": true
           },
           "configurations": {
             "production": {
@@ -87,7 +88,14 @@
               "buildTarget": "harvest-site:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "prebundle": {
+              "exclude": [
+                "@harvest/ui"
+              ]
+            }
+          }
         }
       }
     }

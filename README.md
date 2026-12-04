@@ -1,59 +1,67 @@
-# HarvestSite
+# harvest-site
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+The Harvest website. It consumes `@harvest/ui` like any other dependency.
 
-## Development server
+## How the library gets here
 
-To start a local development server, run:
-
-```bash
-ng serve
+```json
+"@harvest/ui": "file:../harvest-ui/dist/ui"
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+`npm install` links `node_modules/@harvest/ui` at the library's build output, so
+a rebuild there lands here immediately. That output is gitignored, so on a fresh
+clone run `cd ../harvest-ui && npm ci && npx ng build ui` before installing here. Two settings in `angular.json` make that
+work:
 
-## Code scaffolding
+- `build.options.preserveSymlinks: true` — without it the linked library
+  resolves its own Angular and you get `NG0203` injection errors.
+- `serve.options.prebundle.exclude: ["@harvest/ui"]` — without it `ng serve`
+  caches the library and ignores rebuilds.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+`src/styles.css` imports the tokens from the library and points Tailwind's
+scanner at the installed package:
 
-```bash
-ng generate component component-name
+```css
+@import 'tailwindcss';
+@import '@harvest/ui/theme.css';
+@source "../node_modules/@harvest/ui";
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The `@source` line matters: the library's templates are compiled into its
+bundle, and without it Tailwind never sees `bg-primary` and the components come
+out unstyled.
+
+## The live-link loop
+
+Two terminals, **in this order**:
 
 ```bash
-ng generate --help
+# 1. library watch first; wait for "Watch mode enabled"
+cd ../harvest-ui && npx ng build ui --watch --configuration development
+
+# 2. only then the site
+cd ../harvest-site && npx ng serve
 ```
 
-## Building
+Change `--color-primary` in `harvest-ui/projects/ui/src/theme.css` and both
+Storybook and this site restyle within a second or two.
 
-To build the project run:
+The order matters, and this is tested, not folklore. Starting the library watch
+while `ng serve` is already up makes the site rewrite `dist/ui` underneath a
+running compiler, and the site then fails with:
 
-```bash
-ng build
+```
+NG1010: 'imports' must be an array of components, directives, pipes, or NgModules.
+  Unknown reference.    imports: [Badge, Button, Card, Input],
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+It does not clear by itself. Save any file under `src/` to force a rebuild, or
+restart `ng serve`. `deleteOutputPath: false` on the library's `development`
+configuration narrows the window but does not close it. Start the watch first
+and the problem does not arise.
 
-## Running unit tests
+## Publishing
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Not set up. There is no registry; the dependency is a filesystem path. Switching
+to a published `@harvest/ui@x.y.z` means adding a registry, a `.npmrc` and a
+publish workflow.

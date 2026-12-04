@@ -1,3 +1,8 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+/* The design tokens come from the library, not from this repo. */
+@import '@harvest/ui/theme.css';
+
+/* Tailwind only emits classes it can see. The library's templates are compiled
+   into its bundle, so point the scanner at the installed package. */
+@source "../node_modules/@harvest/ui";
