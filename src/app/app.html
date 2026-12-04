@@ -1,35 +1,63 @@
-<div class="min-h-screen bg-surface font-sans text-surface-foreground">
+<div class="min-h-screen bg-canvas font-sans text-surface-foreground">
   <header class="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
-    <span class="text-lg font-semibold">Harvest</span>
+    <span class="text-lg font-semibold">Harvest UI</span>
     <nav class="flex items-center gap-2">
-      <button hvButton [data]="{ variant: 'ghost', size: 'sm' }">The farm</button>
-      <button hvButton [data]="{ variant: 'ghost', size: 'sm' }">Boxes</button>
-      <button hvButton [data]="{ size: 'sm' }">Order</button>
+      <button hvButton [data]="{ variant: 'ghost', size: 'sm' }">Storybook</button>
+      <a hvButton [data]="{ size: 'sm' }" href="#componenten">Componenten</a>
     </nav>
   </header>
 
   <section class="mx-auto max-w-5xl px-6 py-16 text-center">
-    <span hvBadge [data]="{ tone: 'neutral' }">Week 49 box is open</span>
-    <h1 class="mt-5 text-5xl font-semibold tracking-tight">Grown here, picked this week</h1>
+    <span hvBadge [data]="{ tone: 'primary' }">v0.1.0</span>
+    <h1 class="mt-5 text-5xl font-semibold tracking-tight">Eén set tokens, overal hetzelfde</h1>
     <p class="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
-      A small farm, three fields and a van. Everything in the box was in the ground on Monday.
+      Deze pagina gebruikt niets anders dan <code>&#64;harvest/ui</code>. Verander één waarde in
+      <code>theme.css</code> en alles hieronder kleurt mee.
     </p>
     <div class="mt-8 flex items-center justify-center gap-3">
-      <button hvButton [data]="{ size: 'lg' }">Order a box</button>
-      <button hvButton [data]="{ size: 'lg', variant: 'secondary' }">See what's in it</button>
+      <button hvButton [data]="{ size: 'lg' }">Primair</button>
+      <button hvButton [data]="{ size: 'lg', variant: 'secondary' }">Secundair</button>
+      <button hvButton [data]="{ size: 'lg', variant: 'ghost' }">Ghost</button>
     </div>
   </section>
 
   <section class="mx-auto max-w-5xl px-6 pb-16">
-    <h2 class="mb-6 text-2xl font-semibold">In season now</h2>
-    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      @for (crop of crops; track crop.name) {
-        <hv-card [heading]="crop.name">
-          <span hvBadge cardAside [data]="{ tone: 'neutral' }">{{ crop.season }}</span>
-          {{ crop.note }}
-          <button cardFooter hvButton [data]="{ size: 'sm', variant: 'ghost' }">Read more</button>
-        </hv-card>
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-5">
+      @for (swatch of swatches; track swatch.token) {
+        <div class="overflow-hidden rounded-card border border-border bg-surface">
+          <div class="h-16" [class]="swatch.swatchClass"></div>
+          <p class="px-3 py-2 text-xs text-muted-foreground">{{ swatch.token }}</p>
+        </div>
       }
+    </div>
+  </section>
+
+  <section id="componenten" class="mx-auto max-w-5xl px-6 pb-16">
+    <h2 class="mb-6 text-2xl font-semibold">De vier componenten</h2>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <hv-card heading="Button">
+        <span hvBadge cardAside [data]="{ tone: 'neutral' }">3 × 3</span>
+        Drie varianten, drie maten, op een echte button of link.
+        <div cardFooter class="flex flex-wrap items-center gap-2">
+          <button hvButton [data]="{ size: 'sm' }">Klein</button>
+          <button hvButton [data]="{ size: 'sm', variant: 'secondary' }">Ook klein</button>
+        </div>
+      </hv-card>
+
+      <hv-card heading="Badge">
+        <span hvBadge cardAside [data]="{ tone: 'primary' }">Accent</span>
+        Een klein label voor status of categorie, op een gewone span.
+        <div cardFooter class="flex flex-wrap items-center gap-2">
+          <span hvBadge [data]="{ tone: 'primary' }">Primary</span>
+          <span hvBadge [data]="{ tone: 'neutral' }">Neutral</span>
+        </div>
+      </hv-card>
+
+      <hv-card heading="Card">
+        <span hvBadge cardAside [data]="{ tone: 'neutral' }">Meta</span>
+        Dit is er zelf één. Kop, body, en twee slots voor wat er omheen hoort.
+        <button cardFooter hvButton [data]="{ size: 'sm', variant: 'ghost' }">Met een slot</button>
+      </hv-card>
     </div>
   </section>
 
@@ -37,19 +65,18 @@
     <div class="rounded-card border border-border bg-muted p-8">
       <div class="grid items-end gap-6 sm:grid-cols-[1fr_auto]">
         <div class="max-w-sm">
-          <h2 class="mb-1 text-2xl font-semibold">The crop letter</h2>
+          <h2 class="mb-1 text-2xl font-semibold">Input</h2>
           <p class="mb-4 text-sm text-muted-foreground">
-            One email a week: what is ready, what failed, and what to do with a glut of kale.
+            Twee-weg gebonden met <code>[(value)]</code>. De knop ernaast luistert mee.
           </p>
           <hv-input
-            label="Email address"
-            type="email"
-            placeholder="you@harvest.example"
-            hint="No more than one a week. Unsubscribe whenever."
+            label="Typ iets"
+            placeholder="wat dan ook"
+            hint="De knop gaat aan zodra hier iets staat."
             [(value)]="email"
           />
         </div>
-        <button hvButton [data]="{ size: 'lg', disabled: !email() }">Sign me up</button>
+        <button hvButton [data]="{ size: 'lg', disabled: !email() }">Verstuur</button>
       </div>
     </div>
   </section>
