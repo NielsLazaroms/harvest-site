@@ -10,7 +10,23 @@ The Harvest website. It consumes `@harvest/ui` like any other dependency.
 
 `npm install` links `node_modules/@harvest/ui` at the library's build output, so
 a rebuild there lands here immediately. That output is gitignored, so on a fresh
-clone run `cd ../harvest-ui && npm ci && npx ng build ui` before installing here. Two settings in `angular.json` make that
+clone run `cd ../harvest-ui && npm ci && npx ng build ui` before installing here.
+
+### Why `tailwind-variants` is listed here too
+
+The library composes its classes with `tailwind-variants`, so it declares that
+package under `dependencies`. npm installs the dependencies of a package it
+fetches from a registry, but **not** of one linked with `file:` � it only
+symlinks the folder. Combined with `preserveSymlinks`, resolution starts here
+and never reaches `harvest-ui/node_modules`, so the build fails with:
+
+```
+Could not resolve "tailwind-variants"
+  node_modules/@harvest/ui/fesm2022/harvest-ui.mjs:3:19
+```
+
+So this repo installs `tailwind-variants` itself. Once the library is published
+to a registry the entry can go: npm will pull it in through `@harvest/ui`. Two settings in `angular.json` make that
 work:
 
 - `build.options.preserveSymlinks: true` — without it the linked library

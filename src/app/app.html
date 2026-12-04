@@ -2,21 +2,21 @@
   <header class="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
     <span class="text-lg font-semibold">Harvest</span>
     <nav class="flex items-center gap-2">
-      <hv-button variant="ghost" size="sm">The farm</hv-button>
-      <hv-button variant="ghost" size="sm">Boxes</hv-button>
-      <hv-button size="sm">Order</hv-button>
+      <button hvButton [data]="{ variant: 'ghost', size: 'sm' }">The farm</button>
+      <button hvButton [data]="{ variant: 'ghost', size: 'sm' }">Boxes</button>
+      <button hvButton [data]="{ size: 'sm' }">Order</button>
     </nav>
   </header>
 
   <section class="mx-auto max-w-5xl px-6 py-16 text-center">
-    <hv-badge tone="neutral">Week 49 box is open</hv-badge>
+    <span hvBadge [data]="{ tone: 'neutral' }">Week 49 box is open</span>
     <h1 class="mt-5 text-5xl font-semibold tracking-tight">Grown here, picked this week</h1>
     <p class="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
       A small farm, three fields and a van. Everything in the box was in the ground on Monday.
     </p>
     <div class="mt-8 flex items-center justify-center gap-3">
-      <hv-button size="lg">Order a box</hv-button>
-      <hv-button size="lg" variant="secondary">See what's in it</hv-button>
+      <button hvButton [data]="{ size: 'lg' }">Order a box</button>
+      <button hvButton [data]="{ size: 'lg', variant: 'secondary' }">See what's in it</button>
     </div>
   </section>
 
@@ -25,9 +25,9 @@
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       @for (crop of crops; track crop.name) {
         <hv-card [heading]="crop.name">
-          <hv-badge cardAside tone="neutral">{{ crop.season }}</hv-badge>
+          <span hvBadge cardAside [data]="{ tone: 'neutral' }">{{ crop.season }}</span>
           {{ crop.note }}
-          <hv-button cardFooter size="sm" variant="ghost">Read more</hv-button>
+          <button cardFooter hvButton [data]="{ size: 'sm', variant: 'ghost' }">Read more</button>
         </hv-card>
       }
     </div>
@@ -49,7 +49,7 @@
             [(value)]="email"
           />
         </div>
-        <hv-button size="lg" [disabled]="!email()">Sign me up</hv-button>
+        <button hvButton [data]="{ size: 'lg', disabled: !email() }">Sign me up</button>
       </div>
     </div>
   </section>
