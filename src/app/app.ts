@@ -1,5 +1,5 @@
-import { Component, signal } from '@angular/core';
-import { Badge, Button, Card, Input } from '@harvest/ui';
+import { Component } from '@angular/core';
+import { Badge, Button, Card } from '@harvest/ui';
 
 interface Swatch {
   readonly token: string;
@@ -7,14 +7,12 @@ interface Swatch {
 }
 
 @Component({
-  imports: [Badge, Button, Card, Input],
+  imports: [Badge, Button, Card],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly email = signal('');
-
   protected readonly swatches: readonly Swatch[] = [
     { token: '--color-primary', swatchClass: 'bg-primary' },
     { token: '--color-accent', swatchClass: 'bg-accent' },

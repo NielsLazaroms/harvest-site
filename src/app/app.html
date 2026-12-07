@@ -32,8 +32,8 @@
     </div>
   </section>
 
-  <section id="componenten" class="mx-auto max-w-5xl px-6 pb-16">
-    <h2 class="mb-6 text-2xl font-semibold">De vier componenten</h2>
+  <section id="componenten" class="mx-auto max-w-5xl px-6 pb-24">
+    <h2 class="mb-6 text-2xl font-semibold">De drie componenten</h2>
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       <hv-card heading="Button">
         <span hvBadge cardAside [data]="{ tone: 'neutral' }">3 × 3</span>
@@ -58,26 +58,6 @@
         Dit is er zelf één. Kop, body, en twee slots voor wat er omheen hoort.
         <button cardFooter hvButton [data]="{ size: 'sm', variant: 'ghost' }">Met een slot</button>
       </hv-card>
-    </div>
-  </section>
-
-  <section class="mx-auto max-w-5xl px-6 pb-24">
-    <div class="rounded-card border border-border bg-muted p-8">
-      <div class="grid items-end gap-6 sm:grid-cols-[1fr_auto]">
-        <div class="max-w-sm">
-          <h2 class="mb-1 text-2xl font-semibold">Input</h2>
-          <p class="mb-4 text-sm text-muted-foreground">
-            Twee-weg gebonden met <code>[(value)]</code>. De knop ernaast luistert mee.
-          </p>
-          <hv-input
-            label="Typ iets"
-            placeholder="wat dan ook"
-            hint="De knop gaat aan zodra hier iets staat."
-            [(value)]="email"
-          />
-        </div>
-        <button hvButton [data]="{ size: 'lg', disabled: !email() }">Verstuur</button>
-      </div>
     </div>
   </section>
 </div>
