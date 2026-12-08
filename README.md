@@ -1,6 +1,9 @@
 # harvest-site
 
-The Harvest website. It consumes `@harvest/ui` like any other dependency.
+A demo site that consumes `@harvest/ui` like any other dependency. The content is a
+fictional veg-box service called Weekkist, deliberately unrelated to Harvest's own
+business: the point is that a library change reaches a consumer, and a consumer is
+not the library's owner.
 
 ## How the library gets here
 
