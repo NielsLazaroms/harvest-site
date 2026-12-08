@@ -16,7 +16,7 @@ clone run `cd ../harvest-ui && npm ci && npx ng build ui` before installing here
 
 The library composes its classes with `tailwind-variants`, so it declares that
 package under `dependencies`. npm installs the dependencies of a package it
-fetches from a registry, but **not** of one linked with `file:` � it only
+fetches from a registry, but **not** of one linked with `file:` — it only
 symlinks the folder. Combined with `preserveSymlinks`, resolution starts here
 and never reaches `harvest-ui/node_modules`, so the build fails with:
 
