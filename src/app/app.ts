@@ -25,13 +25,8 @@ export class App {
 
   protected readonly dark = signal(false);
 
-  /** Shown on demand, because it dismisses itself and would otherwise be gone. */
   protected readonly noticeVisible = signal(false);
 
-  /**
-   * The whole theme is one class on <html>. No component is told about it, and
-   * nothing here passes it down — the tokens underneath resolve differently.
-   */
   protected toggleTheme(): void {
     const dark = !this.dark();
     this.dark.set(dark);
