@@ -19,7 +19,7 @@
         <button hvButton [data]="{ variant: 'ghost', size: 'sm' }" (click)="toggleTheme()">
           {{ dark() ? 'Licht' : 'Donker' }}
         </button>
-        <a hvButton [data]="{ size: 'sm' }" href="#kisten">Bestel een kist</a>
+        <a [class]="navLink" href="#kisten">Bestel een kist</a>
       </div>
     </div>
   </header>
@@ -33,10 +33,8 @@
       overslaan of stoppen kan elke zondag.
     </p>
     <div class="mt-9 flex flex-wrap items-center gap-3">
-      <a hvButton [data]="{ size: 'lg' }" href="#kisten">Bekijk de kisten</a>
-      <a hvButton [data]="{ size: 'lg', variant: 'secondary' }" href="#deze-week">
-        Kijk wat er deze week in zit
-      </a>
+      <a [class]="heroLink" href="#kisten">Bekijk de kisten</a>
+      <a [class]="heroLinkSecondary" href="#deze-week">Kijk wat er deze week in zit</a>
     </div>
   </section>
 
@@ -68,7 +66,7 @@
             {{ box.body }}
             <div cardFooter class="flex items-center justify-between gap-3">
               <span class="text-sm font-medium">{{ box.price }}</span>
-              <a hvButton [data]="{ size: 'sm', variant: 'ghost' }" href="#kisten">Kies deze</a>
+              <a [class]="cardLink" href="#kisten">Kies deze</a>
             </div>
           </hv-card>
         }

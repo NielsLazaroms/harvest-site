@@ -1,5 +1,5 @@
 import { DOCUMENT, Component, inject, signal } from '@angular/core';
-import { Alert, Avatar, Badge, Button, Card, Skeleton } from '@harvest/ui';
+import { Alert, Avatar, Badge, Button, Card, Skeleton, buttonVariants } from '@harvest/ui';
 
 interface Box {
   readonly name: string;
@@ -34,6 +34,11 @@ interface Item {
 })
 export class App {
   private readonly document = inject(DOCUMENT);
+
+  protected readonly navLink = buttonVariants({ size: 'sm' });
+  protected readonly heroLink = buttonVariants({ size: 'lg' });
+  protected readonly heroLinkSecondary = buttonVariants({ size: 'lg', variant: 'secondary' });
+  protected readonly cardLink = buttonVariants({ size: 'sm', variant: 'ghost' });
 
   protected readonly dark = signal(false);
 
