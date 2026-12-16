@@ -1,44 +1,46 @@
 # harvest-site
 
-A demo site that consumes `harvest-ui` like any other dependency. The content is a
-fictional veg-box service called Weekkist, deliberately unrelated to Harvest's own
-business: the point is that a library change reaches a consumer, and a consumer is
-not the library's owner.
+Een demosite die `harvest-ui` gebruikt als elke andere dependency. De inhoud is
+een verzonnen groentepakketdienst, Weekkist, met opzet los van wat Harvest zelf
+doet: het gaat erom dat een wijziging in de bibliotheek bij een gebruiker
+aankomt, en dat die gebruiker niet de eigenaar van de bibliotheek is.
 
-## How the library gets here
+## Hoe de bibliotheek hier komt
 
 ```json
 "harvest-ui": "file:../harvest-ui/dist/ui"
 ```
 
-`npm install` links `node_modules/harvest-ui` at the library's build output, so
-a rebuild there lands here immediately. That output is gitignored, so on a fresh
-clone run `cd ../harvest-ui && npm ci && npx ng build ui` before installing here.
+`npm install` knoopt `node_modules/harvest-ui` aan de buildmap van de
+bibliotheek, dus een rebuild daar landt hier meteen. Die map staat in
+`.gitignore`, dus draai op een verse clone eerst
+`cd ../harvest-ui && npm ci && npx ng build ui` voordat je hier installeert.
 
-### Why `tailwind-variants` is listed here too
+### Waarom `tailwind-variants` hier ook staat
 
-The library composes its classes with `tailwind-variants`, so it declares that
-package under `dependencies`. npm installs the dependencies of a package it
-fetches from a registry, but **not** of one linked with `file:` — it only
-symlinks the folder. Combined with `preserveSymlinks`, resolution starts here
-and never reaches `harvest-ui/node_modules`, so the build fails with:
+De bibliotheek stelt haar klassen samen met `tailwind-variants` en zet dat
+pakket dus in haar `dependencies`. npm installeert wel de dependencies van een
+pakket dat het van een registry haalt, maar **niet** die van een pakket dat met
+`file:` is gekoppeld: dan legt het alleen een symlink. Samen met
+`preserveSymlinks` begint het zoeken hier en komt het nooit bij
+`harvest-ui/node_modules`, waarna de build struikelt over:
 
 ```
 Could not resolve "tailwind-variants"
   node_modules/harvest-ui/fesm2022/harvest-ui.mjs:3:19
 ```
 
-So this repo installs `tailwind-variants` itself. Once the library is published
-to a registry the entry can go: npm will pull it in through `harvest-ui`. Two settings in `angular.json` make that
-work:
+Daarom installeert deze repo `tailwind-variants` zelf. Zodra de bibliotheek op
+een registry staat mag die regel weg: npm haalt hem dan binnen via `harvest-ui`.
+Twee instellingen in `angular.json` maken dit werkend:
 
-- `build.options.preserveSymlinks: true` — without it the linked library
-  resolves its own Angular and you get `NG0203` injection errors.
-- `serve.options.prebundle.exclude: ["harvest-ui"]` — without it `ng serve`
-  caches the library and ignores rebuilds.
+- `build.options.preserveSymlinks: true`. Zonder dit zoekt de gekoppelde
+  bibliotheek haar eigen Angular op en krijg je `NG0203`-injectiefouten.
+- `serve.options.prebundle.exclude: ["harvest-ui"]`. Zonder dit onthoudt
+  `ng serve` de bibliotheek en negeert het elke rebuild.
 
-`src/styles.css` imports the tokens from the library and points Tailwind's
-scanner at the installed package:
+`src/styles.css` importeert de tokens uit de bibliotheek en wijst de scanner van
+Tailwind naar het geïnstalleerde pakket:
 
 ```css
 @import 'tailwindcss';
@@ -46,52 +48,52 @@ scanner at the installed package:
 @source "../node_modules/harvest-ui";
 ```
 
-The `@source` line matters: the library's templates are compiled into its
-bundle, and without it Tailwind never sees `bg-primary` and the components come
-out unstyled.
+Die `@source`-regel doet ertoe: de templates van de bibliotheek zitten
+gecompileerd in haar bundel, en zonder die regel ziet Tailwind `bg-primary`
+nooit en komen de componenten onopgemaakt tevoorschijn.
 
-## The live-link loop
+## De live lus
 
-Two terminals, **in this order**:
+Twee terminals, **in deze volgorde**:
 
 ```bash
-# 1. library watch first; wait for "Watch mode enabled"
+# 1. eerst de watch van de bibliotheek; wacht op "Watch mode enabled"
 cd ../harvest-ui && npx ng build ui --watch --configuration development
 
-# 2. only then the site
+# 2. en pas daarna de site
 cd ../harvest-site && npx ng serve
 ```
 
-Change `--color-primary` in `harvest-ui/projects/ui/src/theme.css` and both
-Storybook and this site restyle within a second or two.
+Verander `--color-primary` in `harvest-ui/projects/ui/src/theme.css` en zowel
+Storybook als deze site kleurt binnen een seconde of twee om.
 
-The order matters, and this is tested, not folklore. Starting the library watch
-while `ng serve` is already up makes the site rewrite `dist/ui` underneath a
-running compiler, and the site then fails with:
+De volgorde doet ertoe, en dat is getest, geen folklore. Start je de watch van
+de bibliotheek terwijl `ng serve` al draait, dan schrijft de site `dist/ui` weg
+onder een draaiende compiler, en struikelt de site over:
 
 ```
 NG1010: 'imports' must be an array of components, directives, pipes, or NgModules.
   Unknown reference.    imports: [Badge, Button, Card, Input],
 ```
 
-It does not clear by itself. Save any file under `src/` to force a rebuild, or
-restart `ng serve`. `deleteOutputPath: false` on the library's `development`
-configuration narrows the window but does not close it. Start the watch first
-and the problem does not arise.
+Dat trekt niet vanzelf bij. Sla een willekeurig bestand onder `src/` op om een
+rebuild af te dwingen, of herstart `ng serve`. `deleteOutputPath: false` op de
+`development`-configuratie van de bibliotheek maakt het raam smaller, maar sluit
+het niet. Start de watch eerst en je loopt er niet tegenaan.
 
-## Publishing
+## Publiceren
 
-The library publishes to the public npm registry as `harvest-ui`, released by
-hand from a workflow in the library repo. Nothing extra is needed here: no
-registry entry, no `.npmrc`.
+De bibliotheek verschijnt op de publieke npm-registry als `harvest-ui`, met de
+hand gereleaset vanuit een workflow in de repo van de bibliotheek. Hier is
+daarvoor niets extra's nodig: geen registry-regel, geen `.npmrc`.
 
-This site still points at the build output rather than a release:
+Deze site wijst nog naar de buildmap en niet naar een release:
 
 ```json
 "harvest-ui": "file:../harvest-ui/dist/ui"
 ```
 
-That keeps the two repos in step while the library changes. Once a version is
-on npm, swap the path for `"harvest-ui": "^0.1.0"` and run `npm install`. The
-site then stops depending on a sibling checkout, and `npm install` works on a
-clone of this repo alone.
+Zo blijven de twee repo's gelijk oplopen terwijl de bibliotheek verandert. Staat
+er eenmaal een versie op npm, vervang het pad dan door `"harvest-ui": "^0.1.0"`
+en draai `npm install`. De site hangt dan niet meer aan een checkout ernaast, en
+`npm install` werkt op een clone van alleen deze repo.
