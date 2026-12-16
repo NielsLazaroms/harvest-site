@@ -1,5 +1,5 @@
 import { DOCUMENT, Component, inject, signal } from '@angular/core';
-import { Alert, Avatar, Badge, Button, Card, Skeleton, buttonVariants } from '@harvest/ui';
+import { Alert, Avatar, Badge, Button, Card, Skeleton, buttonVariants } from 'harvest-ui';
 
 interface Box {
   readonly name: string;

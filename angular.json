@@ -92,7 +92,7 @@
           "options": {
             "prebundle": {
               "exclude": [
-                "@harvest/ui"
+                "harvest-ui"
               ]
             }
           }
