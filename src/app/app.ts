@@ -1,5 +1,5 @@
-import { DOCUMENT, Component, inject, signal } from '@angular/core';
-import { Alert, Avatar, Badge, Button, Card, Skeleton, buttonVariants } from 'harvest-ui';
+import { DOCUMENT, Component, effect, inject, signal } from '@angular/core';
+import { Alert, Avatar, Badge, Card, Skeleton, Slider, buttonVariants } from 'harvest-ui';
 
 interface Box {
   readonly name: string;
@@ -27,7 +27,7 @@ interface Item {
 }
 
 @Component({
-  imports: [Alert, Avatar, Badge, Button, Card, Skeleton],
+  imports: [Alert, Avatar, Badge, Card, Skeleton, Slider],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -106,6 +106,8 @@ export class App {
   protected readonly noticeVisible = signal(true);
 
   constructor() {
+    effect(() => this.document.documentElement.classList.toggle('dark', this.dark()));
+
     setTimeout(
       () =>
         this.items.set([
@@ -117,11 +119,5 @@ export class App {
         ]),
       900,
     );
-  }
-
-  protected toggleTheme(): void {
-    const dark = !this.dark();
-    this.dark.set(dark);
-    this.document.documentElement.classList.toggle('dark', dark);
   }
 }

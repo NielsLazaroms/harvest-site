@@ -16,9 +16,7 @@
         <a href="#deze-week" class="hover:text-surface-foreground">Deze week</a>
       </nav>
       <div class="ml-auto flex items-center gap-2">
-        <button hvButton [data]="{ variant: 'ghost', size: 'sm' }" (click)="toggleTheme()">
-          {{ dark() ? 'Licht' : 'Donker' }}
-        </button>
+        <button hvSlider size="sm" [(checked)]="dark">Donker</button>
         <a [class]="navLink" href="#kisten">Bestel een kist</a>
       </div>
     </div>
