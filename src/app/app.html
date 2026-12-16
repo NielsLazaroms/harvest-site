@@ -16,7 +16,16 @@
         <a href="#deze-week" class="hover:text-surface-foreground">Deze week</a>
       </nav>
       <div class="ml-auto flex items-center gap-2">
-        <button hvSlider size="sm" [(checked)]="dark">Donker</button>
+        <button hvSlider [(checked)]="dark" aria-label="Donkere modus">
+          <svg sliderOff viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path
+              d="M10 6a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0-5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V1.75A.75.75 0 0 1 10 1Zm0 15a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 10 16ZM1 10a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 1 10Zm15 0a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 16 10Z"
+            />
+          </svg>
+          <svg sliderOn viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M9 3a7 7 0 1 0 8 8 5.5 5.5 0 0 1-8-8Z" />
+          </svg>
+        </button>
         <a [class]="navLink" href="#kisten">Bestel een kist</a>
       </div>
     </div>
