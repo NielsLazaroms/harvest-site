@@ -1,0 +1,4 @@
+# One line ending everywhere. Prettier writes LF, so git hands out LF too:
+# otherwise a run of prettier leaves files that git calls modified with nothing
+# in them.
+* text=auto eol=lf
