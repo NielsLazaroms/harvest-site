@@ -8,7 +8,7 @@ aankomt, en dat die gebruiker niet de eigenaar van de bibliotheek is.
 ## Hoe de bibliotheek hier komt
 
 ```json
-"harvest-ui": "^1.0.0"
+"harvest-ui": "^1.1.0"
 ```
 
 Gewoon van npm, als elke andere dependency. Een clone van alleen deze repo werkt:
